@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101b35">
 <title>AMAN DIGITAL INDIA | Useful Links Portal</title>
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial,sans-serif;background:#f4f6fb;color:#172033;line-height:1.6}
@@ -32,8 +31,8 @@ main{max-width:1150px;margin:28px auto;padding:0 15px}
 .filter-row select{padding:11px;border:1px solid #d5ddeb;border-radius:9px;background:white;font-size:15px;max-width:100%}
 .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:15px}
 .service-card{background:white;border:1px solid #e5eaf2;border-radius:13px;padding:17px;box-shadow:0 3px 12px #1720330a;display:flex;flex-direction:column;position:relative}
-.bank-logo{width:48px;height:48px;object-fit:contain;margin-bottom:10px;border-radius:9px;background:#fff}
-.service-card h3{font-size:18px;color:#173e70;margin-bottom:5px;padding-right:25px}
+.bank-logo{width:58px;height:58px;object-fit:contain;margin-bottom:10px;border-radius:9px;background:#fff}
+.service-card h3{font-size:18px;color:#173e70;margin-bottom:5px;padding-right:28px}
 .service-card p{font-size:14px;color:#596579;flex:1}
 .service-card .tag{font-size:12px;color:#174b83;background:#eaf2ff;padding:4px 9px;border-radius:20px;display:inline-block;margin:10px 0;width:max-content}
 .service-card a.visit-link{display:block;text-align:center;background:#174b83;color:white;text-decoration:none;padding:10px;border-radius:8px;font-weight:bold;margin-top:8px}
@@ -44,6 +43,17 @@ main{max-width:1150px;margin:28px auto;padding:0 15px}
 .notice{background:#fff8df;border-left:4px solid #f0b900;padding:14px;border-radius:8px;margin:25px 0;font-size:14px}
 .section-heading-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .clear-btn{border:0;background:#eaf2ff;color:#174b83;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:bold}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.tool-card{background:white;border:1px solid #e1e7f0;border-radius:14px;padding:18px;box-shadow:0 3px 12px #1720330a}
+.tool-card h3{color:#174b83;margin-bottom:8px}
+.tool-card p{font-size:14px;color:#667085;margin-bottom:12px}
+.tool-card label{display:block;font-size:14px;font-weight:bold;margin:10px 0 5px}
+.tool-card input{width:100%;padding:10px;border:1px solid #d5ddeb;border-radius:8px;background:white}
+.tool-settings{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tool-btn{width:100%;border:0;background:#174b83;color:white;padding:12px;border-radius:8px;font-weight:bold;margin-top:14px;cursor:pointer}
+.tool-btn:hover{background:#102e55}
+.tool-download{display:none;text-align:center;background:#e9f8ee;color:#16723b;padding:11px;border-radius:8px;margin-top:12px;text-decoration:none;font-weight:bold}
+.tool-status{font-size:13px;color:#174b83;margin-top:10px;overflow-wrap:anywhere}
 footer{background:#101b35;color:#dce8ff;text-align:center;padding:25px 15px;margin-top:40px}
 footer strong{color:#ffd43b}
 footer p{font-size:13px;margin-top:5px}
@@ -52,6 +62,7 @@ footer p{font-size:13px;margin-top:5px}
 .logo{font-size:20px}
 .search-area{flex-direction:column}
 .search-area button{width:100%}
+.tools-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -132,9 +143,78 @@ footer p{font-size:13px;margin-top:5px}
 
   <div class="results" id="results"></div>
 
+  <h2 class="section-title">🖥️ Cyber Cafe Tools</h2>
+  <p class="section-subtitle">सरकारी फॉर्म, नौकरी आवेदन और ऑनलाइन दस्तावेजों के लिए उपयोगी टूल।</p>
+
+  <div class="tools-grid">
+
+    <div class="tool-card">
+      <h3>📸 Photo Resize for Government Forms</h3>
+      <p>फोटो का Pixel और KB कम करके JPG फाइल बनाएँ।</p>
+
+      <label for="photoFile">अपनी फोटो चुनें</label>
+      <input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp">
+
+      <div class="tool-settings">
+        <div>
+          <label for="photoWidth">Width (Pixel)</label>
+          <input type="number" id="photoWidth" value="200" min="1" max="5000">
+        </div>
+        <div>
+          <label for="photoHeight">Height (Pixel)</label>
+          <input type="number" id="photoHeight" value="230" min="1" max="5000">
+        </div>
+      </div>
+
+      <label for="photoKB">Maximum File Size (KB)</label>
+      <input type="number" id="photoKB" value="50" min="1">
+
+      <button class="tool-btn" onclick="resizeFormImage('photo')">Photo Resize करें</button>
+      <div class="tool-status" id="photoStatus" aria-live="polite"></div>
+      <a class="tool-download" id="photoDownload" download="resized-photo.jpg">Download Photo</a>
+    </div>
+
+    <div class="tool-card">
+      <h3>✍️ Signature Resize</h3>
+      <p>सरकारी आवेदन के लिए हस्ताक्षर की इमेज तैयार करें।</p>
+
+      <label for="signFile">Signature Image चुनें</label>
+      <input type="file" id="signFile" accept="image/jpeg,image/png,image/webp">
+
+      <div class="tool-settings">
+        <div>
+          <label for="signWidth">Width (Pixel)</label>
+          <input type="number" id="signWidth" value="140" min="1" max="5000">
+        </div>
+        <div>
+          <label for="signHeight">Height (Pixel)</label>
+          <input type="number" id="signHeight" value="60" min="1" max="5000">
+        </div>
+      </div>
+
+      <label for="signKB">Maximum File Size (KB)</label>
+      <input type="number" id="signKB" value="20" min="1">
+
+      <button class="tool-btn" onclick="resizeFormImage('sign')">Signature Resize करें</button>
+      <div class="tool-status" id="signStatus" aria-live="polite"></div>
+      <a class="tool-download" id="signDownload" download="resized-signature.jpg">Download Signature</a>
+    </div>
+
+  </div>
+
+  <div class="notice">
+    <strong>फोटो/सिग्नेचर टूल की जानकारी:</strong>
+    फोटो आपके इसी ब्राउज़र में प्रोसेस होती है, किसी सर्वर पर अपलोड नहीं होती।
+    दिए गए Pixel और KB केवल शुरुआती उदाहरण हैं। हर सरकारी फॉर्म की सीमा अलग हो सकती है।
+    फोटो JPG में बदली जाएगी; पारदर्शी PNG का बैकग्राउंड सफेद हो सकता है।
+    डाउनलोड की गई फाइल को अपलोड करने से पहले जाँच लें।
+  </div>
+
   <div class="notice">
     <strong>महत्वपूर्ण सूचना:</strong>
-    AMAN DIGITAL INDIA एक स्वतंत्र जानकारी और उपयोगी लिंक डायरेक्टरी है। यह कोई सरकारी वेबसाइट नहीं है। आवेदन, भुगतान या व्यक्तिगत जानकारी देने से पहले संबंधित आधिकारिक वेबसाइट की जाँच करें।
+    AMAN DIGITAL INDIA एक स्वतंत्र जानकारी और उपयोगी लिंक डायरेक्टरी है।
+    यह कोई सरकारी वेबसाइट नहीं है। आवेदन, भुगतान या व्यक्तिगत जानकारी देने से पहले
+    संबंधित आधिकारिक वेबसाइट की जाँच करें।
   </div>
 
 </main>
@@ -198,19 +278,13 @@ const services = [
 let selectedCategory = "All";
 
 function readStorage(key){
-  try{
-    return JSON.parse(localStorage.getItem(key)) || [];
-  }catch(error){
-    return [];
-  }
+  try{return JSON.parse(localStorage.getItem(key)) || [];}
+  catch(error){return [];}
 }
 
 function saveStorage(key,value){
-  try{
-    localStorage.setItem(key,JSON.stringify(value));
-  }catch(error){
-    console.log("Storage unavailable");
-  }
+  try{localStorage.setItem(key,JSON.stringify(value));}
+  catch(error){console.warn("Browser storage unavailable",error);}
 }
 
 function getService(name){
@@ -218,54 +292,33 @@ function getService(name){
 }
 
 function makeCard(service){
-  const favorites = readStorage("amanFavorites");
-  const isFavorite = favorites.includes(service.name);
+  const isFavorite = readStorage("amanFavorites").includes(service.name);
+  const safeName = JSON.stringify(service.name);
 
   return `
     <div class="service-card">
       ${service.logo ? `<img class="bank-logo" src="${service.logo}" alt="${service.name} Logo" onerror="this.style.display='none'">` : ""}
-      <button class="favorite-btn ${isFavorite ? "saved" : ""}"
-        onclick="toggleFavorite('${service.name.replace(/'/g,"\\'")}')"
-        aria-label="Favorite">
+      <button class="favorite-btn ${isFavorite ? "saved" : ""}" onclick='toggleFavorite(${safeName})' aria-label="Favorite">
         ${isFavorite ? "★" : "☆"}
       </button>
       <h3>${service.name}</h3>
       <p>${service.description}</p>
       <span class="tag">${service.category}</span>
-      <a class="visit-link" href="${service.url}" target="_blank"
-        rel="noopener noreferrer"
-        onclick="recordVisit('${service.name.replace(/'/g,"\\'")}')">
-        वेबसाइट खोलें ↗
-      </a>
-    </div>
-  `;
+      <a class="visit-link" href="${service.url}" target="_blank" rel="noopener noreferrer" onclick='recordVisit(${safeName})'>वेबसाइट खोलें ↗</a>
+    </div>`;
 }
 
 function showCards(elementId,list,message){
-  const element = document.getElementById(elementId);
+  const element=document.getElementById(elementId);
   if(!list.length){
-    element.innerHTML = `<div class="empty">${message}</div>`;
+    element.innerHTML=`<div class="empty">${message}</div>`;
     return;
   }
-  element.innerHTML = list.map(makeCard).join("");
-}
-
-function renderServices(){
-  const query = document.getElementById("searchInput").value.toLowerCase().trim();
-  const filter = document.getElementById("categoryFilter").value;
-  const activeCategory = selectedCategory !== "All" ? selectedCategory : filter;
-
-  const filtered = services.filter(service => {
-    const matchesCategory = activeCategory === "All" || service.category === activeCategory;
-    const searchable = (service.name+" "+service.category+" "+service.description+" "+service.keywords).toLowerCase();
-    return matchesCategory && searchable.includes(query);
-  });
-
-  showCards("results",filtered,"कोई सेवा नहीं मिली। दूसरा शब्द खोजकर देखें।");
+  element.innerHTML=list.map(makeCard).join("");
 }
 
 function renderExtraSections(){
-  const popularNames = [
+  const popularNames=[
     "UMANG",
     "DigiLocker",
     "Aadhaar UIDAI",
@@ -276,41 +329,37 @@ function renderExtraSections(){
     "National Career Service"
   ];
 
-  const popular = popularNames.map(getService).filter(Boolean);
-  showCards("popularResults",popular,"अभी कोई Popular Website उपलब्ध नहीं है।");
+  showCards("popularResults",popularNames.map(getService).filter(Boolean),"अभी कोई Popular Website उपलब्ध नहीं है।");
+  showCards("recentAddedResults",services.slice(-6).reverse(),"अभी कोई नई वेबसाइट नहीं है।");
+  showCards("favoriteResults",readStorage("amanFavorites").map(getService).filter(Boolean),"अभी आपने कोई वेबसाइट Favorite नहीं की है।");
+  showCards("historyResults",readStorage("amanHistory").map(getService).filter(Boolean),"आपने अभी तक कोई वेबसाइट नहीं खोली है।");
+}
 
-  // सेवाओं की सूची के अंतिम 6 लिंक Recently Added में दिखेंगे।
-  const recentAdded = services.slice(-6).reverse();
-  showCards("recentAddedResults",recentAdded,"अभी कोई नई वेबसाइट नहीं है।");
+function renderServices(){
+  const query=document.getElementById("searchInput").value.toLowerCase().trim();
+  const filter=document.getElementById("categoryFilter").value;
+  const activeCategory=selectedCategory !== "All" ? selectedCategory : filter;
 
-  const favorites = readStorage("amanFavorites")
-    .map(getService).filter(Boolean);
-  showCards("favoriteResults",favorites,"अभी आपने कोई वेबसाइट Favorite नहीं की है।");
+  const filtered=services.filter(service=>{
+    const matchesCategory=activeCategory === "All" || service.category === activeCategory;
+    const searchable=(service.name+" "+service.category+" "+service.description+" "+service.keywords).toLowerCase();
+    return matchesCategory && searchable.includes(query);
+  });
 
-  const history = readStorage("amanHistory")
-    .map(getService).filter(Boolean);
-  showCards("historyResults",history,"आपने अभी तक कोई वेबसाइट नहीं खोली है।");
+  showCards("results",filtered,"कोई सेवा नहीं मिली। दूसरा शब्द खोजकर देखें।");
 }
 
 function toggleFavorite(name){
-  let favorites = readStorage("amanFavorites");
-
-  if(favorites.includes(name)){
-    favorites = favorites.filter(item => item !== name);
-  }else{
-    favorites.unshift(name);
-  }
-
+  let favorites=readStorage("amanFavorites");
+  favorites=favorites.includes(name) ? favorites.filter(item=>item!==name) : [name,...favorites];
   saveStorage("amanFavorites",favorites);
   renderExtraSections();
   renderServices();
 }
 
 function recordVisit(name){
-  let history = readStorage("amanHistory");
-  history = history.filter(item => item !== name);
-  history.unshift(name);
-  history = history.slice(0,15);
+  let history=readStorage("amanHistory");
+  history=[name,...history.filter(item=>item!==name)].slice(0,15);
   saveStorage("amanHistory",history);
   renderExtraSections();
 }
@@ -348,7 +397,7 @@ function resetFilters(){
 }
 
 document.querySelectorAll("#categoryGrid .category").forEach(button => {
-  button.addEventListener("click",() => {
+  button.addEventListener("click", () => {
     selectedCategory = button.dataset.category;
     document.getElementById("categoryFilter").value = selectedCategory;
     document.querySelectorAll("#categoryGrid .category").forEach(btn => btn.classList.remove("active"));
@@ -357,15 +406,118 @@ document.querySelectorAll("#categoryGrid .category").forEach(button => {
   });
 });
 
-document.getElementById("categoryFilter").addEventListener("change",event => {
+document.getElementById("categoryFilter").addEventListener("change", event => {
   selectedCategory = event.target.value;
   document.querySelectorAll("#categoryGrid .category").forEach(btn => {
-    btn.classList.toggle("active",btn.dataset.category === selectedCategory);
+    btn.classList.toggle("active", btn.dataset.category === selectedCategory);
   });
   renderServices();
 });
 
-document.getElementById("searchInput").addEventListener("input",renderServices);
+document.getElementById("searchInput").addEventListener("input", renderServices);
+
+async function resizeFormImage(type){
+  const file=document.getElementById(type+"File").files[0];
+  const width=Number(document.getElementById(type+"Width").value);
+  const height=Number(document.getElementById(type+"Height").value);
+  const maxKB=Number(document.getElementById(type+"KB").value);
+
+  const status=document.getElementById(type+"Status");
+  const download=document.getElementById(type+"Download");
+  download.style.display="none";
+
+  if(!file){
+    status.textContent="पहले Image चुनें।";
+    return;
+  }
+
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+    status.textContent="कृपया JPG, PNG या WebP Image चुनें।";
+    return;
+  }
+
+  if(!Number.isInteger(width)||!Number.isInteger(height)||
+     width<1||height<1||width>5000||height>5000||
+     !Number.isFinite(maxKB)||maxKB<=0){
+    status.textContent="सही Pixel और KB की वैल्यू डालें।";
+    return;
+  }
+
+  if(file.size>20*1024*1024){
+    status.textContent="कृपया 20 MB से छोटी Image चुनें।";
+    return;
+  }
+
+  status.textContent="Image तैयार हो रही है...";
+  let imageURL;
+
+  try{
+    imageURL=URL.createObjectURL(file);
+    const image=new Image();
+
+    await new Promise((resolve,reject)=>{
+      image.onload=resolve;
+      image.onerror=()=>reject(new Error("Image load failed"));
+      image.src=imageURL;
+    });
+
+    const canvas=document.createElement("canvas");
+    canvas.width=width;
+    canvas.height=height;
+
+    const ctx=canvas.getContext("2d");
+    if(!ctx)throw new Error("Canvas unavailable");
+
+    // Image ko distort kiye bina box ke andar fit karta hai.
+    const scale=Math.min(width/image.width,height/image.height);
+    const drawWidth=image.width*scale;
+    const drawHeight=image.height*scale;
+
+    ctx.fillStyle="#ffffff";
+    ctx.fillRect(0,0,width,height);
+    ctx.drawImage(
+      image,
+      (width-drawWidth)/2,
+      (height-drawHeight)/2,
+      drawWidth,
+      drawHeight
+    );
+
+    const targetBytes=maxKB*1024;
+    let outputBlob=null;
+
+    for(let quality=0.92;quality>=0.18;quality-=0.06){
+      outputBlob=await new Promise(resolve=>{
+        canvas.toBlob(resolve,"image/jpeg",quality);
+      });
+
+      if(!outputBlob)throw new Error("Conversion failed");
+      if(outputBlob.size<=targetBytes)break;
+    }
+
+    if(!outputBlob||outputBlob.size>targetBytes){
+      status.textContent="इस Pixel में चुनी गई KB सीमा पूरी नहीं हुई। कम Pixel या अधिक KB सीमा आजमाएँ।";
+      return;
+    }
+
+    if(download.dataset.objectUrl){
+      URL.revokeObjectURL(download.dataset.objectUrl);
+    }
+
+    const outputURL=URL.createObjectURL(outputBlob);
+    download.href=outputURL;
+    download.dataset.objectUrl=outputURL;
+    download.download=type==="photo"?"resized-photo.jpg":"resized-signature.jpg";
+    download.style.display="block";
+
+    status.textContent=`सफल! ${width} × ${height} Pixel | ${(outputBlob.size/1024).toFixed(2)} KB`;
+
+  }catch(error){
+    status.textContent="Image तैयार नहीं हो सकी। दूसरी Image आजमाएँ।";
+  }finally{
+    if(imageURL)URL.revokeObjectURL(imageURL);
+  }
+}
 
 renderServices();
 renderExtraSections();
