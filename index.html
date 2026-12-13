@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b35">
+<meta name="description" content="AMAN DIGITAL INDIA - भारत की सभी जरूरी वेबसाइट और डिजिटल सेवाएँ एक जगह।">
+<title>AMAN DIGITAL INDIA | All Useful Services</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:#f4f6fa;
+ color:#172033;
+}
+header{
+ background:#101b35;
+ color:white;
+ padding:18px 5%;
+}
+.nav{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ flex-wrap:wrap;
+ max-width:1200px;
+ margin:auto;
+}
+.logo{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ font-size:20px;
+ font-weight:bold;
+ color:#ffd43b;
+}
+.logo-icon{
+ background:#ffd43b;
+ color:#101b35;
+ padding:10px;
+ border-radius:10px;
+}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{
+ color:white;text-decoration:none;font-size:14px;
+}
+nav a:hover{color:#ffd43b}
+.hero{
+ background:linear-gradient(135deg,#101b35,#244575);
+ color:white;
+ text-align:center;
+ padding:65px 15px 75px;
+}
+.hero h1{font-size:34px;margin-bottom:15px}
+.hero p{
+ color:#dce5f5;
+ line-height:1.7;
+ max-width:650px;
+ margin:auto;
+}
+.hero-tag{
+ color:#ffd43b;
+ font-size:13px;
+ margin-bottom:15px;
+}
+.search{
+ width:100%;max-width:650px;
+ margin:27px auto 0;
+ display:flex;
+ background:white;
+ border-radius:12px;
+ overflow:hidden;
+}
+.search input{
+ flex:1;min-width:0;
+ padding:17px;
+ border:0;outline:0;
+ font-size:15px;
+}
+.search button{
+ background:#ffd43b;
+ border:0;padding:0 22px;
+ font-weight:bold;cursor:pointer;
+}
+.container{
+ max-width:1200px;
+ margin:35px auto;
+ padding:0 18px;
+}
+.section-title{
+ font-size:23px;
+ margin-bottom:8px;
+}
+.subtitle{
+ color:#64748b;
+ font-size:14px;
+ margin-bottom:22px;
+}
+.category-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
+ gap:16px;
+}
+.category{
+ background:white;
+ border:1px solid #e8edf5;
+ border-radius:14px;
+ padding:22px 12px;
+ text-align:center;
+ transition:.2s;
+ cursor:pointer;
+}
+.category:hover{
+ transform:translateY(-4px);
+ box-shadow:0 7px 20px #00000012;
+}
+.category .emoji{font-size:29px;margin-bottom:12px}
+.category h3{font-size:14px}
+.info-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;
+}
+.info-card{
+ background:white;
+ padding:22px;
+ border-radius:13px;
+ border:1px solid #e8edf5;
+}
+.info-card h3{margin-bottom:10px}
+.info-card p{
+ font-size:13px;
+ color:#64748b;
+ line-height:1.7;
+}
+footer{
+ background:#101b35;
+ color:white;
+ text-align:center;
+ padding:35px 15px;
+ margin-top:55px;
+ line-height:1.9;
+}
+footer p{color:#cbd5e1;font-size:13px}
+footer a{color:#ffd43b}
+@media(max-width:600px){
+ .hero h1{font-size:26px}
+ nav{gap:12px}
+ .logo{font-size:17px}
+ .hero{padding:45px 15px 55px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="nav">
+ <div class="logo">
+  <span class="logo-icon">🌐</span>
+  <span>AMAN DIGITAL INDIA</span>
+ </div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#categories">Categories</a>
+  <a href="#services">Services</a>
+  <a href="#about">About</a>
+ </nav>
+</div>
+</header>
+
+<section class="hero" id="home">
+ <div class="hero-tag">YOUR DIGITAL SERVICES DIRECTORY</div>
+ <h1>भारत की हर जरूरी सेवा, एक जगह!</h1>
+ <p>
+ सरकारी फॉर्म, ऑनलाइन शॉपिंग, मोबाइल रिचार्ज,
+ दस्तावेज, नौकरी और रोजमर्रा की जरूरी वेबसाइट
+ आसानी से खोजें।
+ </p>
+
+ <div class="search">
+  <input type="text" placeholder="Search coming soon..." disabled>
+  <button disabled>SEARCH</button>
+ </div>
+</section>
+
+<main>
+
+<section class="container" id="categories">
+ <h2 class="section-title">Explore All Categories</h2>
+ <p class="subtitle">अपनी जरूरत के अनुसार सेवा चुनें।</p>
+
+ <div class="category-grid">
+
+  <div class="category"><div class="emoji">🏛️</div><h3>सरकारी सेवाएँ</h3></div>
+  <div class="category"><div class="emoji">📄</div><h3>Documents</h3></div>
+  <div class="category"><div class="emoji">🔥</div><h3>Gas Connection</h3></div>
+  <div class="category"><div class="emoji">🛍️</div><h3>Shopping</h3></div>
+  <div class="category"><div class="emoji">📱</div><h3>Recharge & Bills</h3></div>
+  <div class="category"><div class="emoji">🏦</div><h3>Banking</h3></div>
+  <div class="category"><div class="emoji">🎓</div><h3>Education</h3></div>
+  <div class="category"><div class="emoji">💼</div><h3>Jobs & Career</h3></div>
+  <div class="category"><div class="emoji">🚆</div><h3>Travel</h3></div>
+  <div class="category"><div class="emoji">🏥</div><h3>Health</h3></div>
+  <div class="category"><div class="emoji">🌾</div><h3>Farmer Services</h3></div>
+  <div class="category"><div class="emoji">🛡️</div><h3>Cyber Safety</h3></div>
+
+ </div>
+</section>
+
+<section class="container" id="services">
+ <h2 class="section-title">हमारी खास सुविधाएँ</h2>
+ <p class="subtitle">आपकी डिजिटल जरूरतों के लिए एक ही प्लेटफॉर्म।</p>
+
+ <div class="info-grid">
+  <div class="info-card">
+   <h3>🔎 Smart Search</h3>
+   <p>अपनी जरूरत की वेबसाइट और सेवाएँ आसानी से खोजें।</p>
+  </div>
+  <div class="info-card">
+   <h3>📚 Document Guide</h3>
+   <p>जरूरी दस्तावेजों और आवेदन प्रक्रिया की जानकारी।</p>
+  </div>
+  <div class="info-card">
+   <h3>🌍 State-wise Services</h3>
+   <p>भारत के अलग-अलग राज्यों की सरकारी सेवाएँ।</p>
+  </div>
+  <div class="info-card">
+   <h3>⭐ Favourite Links</h3>
+   <p>अपने पसंदीदा लिंक एक जगह सुरक्षित रखें।</p>
+  </div>
+ </div>
+</section>
+
+<section class="container" id="about">
+ <h2 class="section-title">About AMAN DIGITAL INDIA</h2>
+ <p class="subtitle">
+ हमारा उद्देश्य भारत के लोगों तक जरूरी डिजिटल सेवाओं
+ और आधिकारिक वेबसाइटों के लिंक आसानी से पहुँचाना है।
+ </p>
+</section>
+
+</main>
+
+<footer>
+ <h2>AMAN DIGITAL INDIA</h2>
+ <p>भारत की हर जरूरी वेबसाइट, एक जगह!</p>
+ <p>
+ <a href="#home">Home</a> |
+ <a href="#categories">Categories</a> |
+ <a href="#about">About Us</a>
+ </p>
+ <p>हम एक स्वतंत्र सूचना एवं लिंक डायरेक्टरी हैं,
+ सरकारी विभाग नहीं। आवेदन और भुगतान संबंधित आधिकारिक
+ वेबसाइट पर ही करें।
+ </p>
+ <p>© 2026 AMAN DIGITAL INDIA</p>
+</footer>
+
+</body>
+</html>
