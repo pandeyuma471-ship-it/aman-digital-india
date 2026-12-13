@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101b35">
 <title>AMAN DIGITAL INDIA | Useful Links Portal</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial,sans-serif;background:#f4f6fb;color:#172033;line-height:1.6}
@@ -21,7 +22,8 @@ header{background:linear-gradient(135deg,#101b35,#174b83);color:white;padding:24
 .search-area input{flex:1;min-width:0;padding:15px;border:0;border-radius:10px;font-size:16px;outline:none}
 .search-area button{padding:12px 20px;border:0;border-radius:10px;background:#ffd43b;color:#172033;font-weight:bold;cursor:pointer}
 main{max-width:1150px;margin:28px auto;padding:0 15px}
-.section-title{font-size:23px;margin:25px 0 15px;color:#14284a}
+.section-title{font-size:23px;margin:28px 0 15px;color:#14284a}
+.section-subtitle{font-size:13px;color:#68758a;margin-top:-10px;margin-bottom:14px}
 .category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
 .category{background:white;border:1px solid #e4e9f2;border-radius:12px;padding:16px 10px;text-align:center;cursor:pointer;font-weight:bold;box-shadow:0 3px 12px #1720330a;transition:.2s}
 .category:hover,.category.active{background:#174b83;color:white;transform:translateY(-2px)}
@@ -29,15 +31,19 @@ main{max-width:1150px;margin:28px auto;padding:0 15px}
 .filter-row{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
 .filter-row select{padding:11px;border:1px solid #d5ddeb;border-radius:9px;background:white;font-size:15px;max-width:100%}
 .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:15px}
-.service-card{background:white;border:1px solid #e5eaf2;border-radius:13px;padding:17px;box-shadow:0 3px 12px #1720330a;display:flex;flex-direction:column}
-.bank-logo{width:58px;height:58px;object-fit:contain;margin-bottom:10px;border-radius:9px;background:#fff}
-.service-card h3{font-size:18px;color:#173e70;margin-bottom:5px}
+.service-card{background:white;border:1px solid #e5eaf2;border-radius:13px;padding:17px;box-shadow:0 3px 12px #1720330a;display:flex;flex-direction:column;position:relative}
+.bank-logo{width:48px;height:48px;object-fit:contain;margin-bottom:10px;border-radius:9px;background:#fff}
+.service-card h3{font-size:18px;color:#173e70;margin-bottom:5px;padding-right:25px}
 .service-card p{font-size:14px;color:#596579;flex:1}
 .service-card .tag{font-size:12px;color:#174b83;background:#eaf2ff;padding:4px 9px;border-radius:20px;display:inline-block;margin:10px 0;width:max-content}
-.service-card a{display:block;text-align:center;background:#174b83;color:white;text-decoration:none;padding:10px;border-radius:8px;font-weight:bold;margin-top:8px}
-.service-card a:hover{background:#102e55}
+.service-card a.visit-link{display:block;text-align:center;background:#174b83;color:white;text-decoration:none;padding:10px;border-radius:8px;font-weight:bold;margin-top:8px}
+.service-card a.visit-link:hover{background:#102e55}
+.favorite-btn{position:absolute;right:13px;top:13px;border:1px solid #e5eaf2;background:#fff;border-radius:8px;padding:5px 9px;font-size:20px;cursor:pointer;color:#8993a4}
+.favorite-btn.saved{color:#e7a500;background:#fff8df}
 .empty{text-align:center;background:white;padding:25px;border-radius:12px;color:#667085;grid-column:1/-1}
 .notice{background:#fff8df;border-left:4px solid #f0b900;padding:14px;border-radius:8px;margin:25px 0;font-size:14px}
+.section-heading-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.clear-btn{border:0;background:#eaf2ff;color:#174b83;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:bold}
 footer{background:#101b35;color:#dce8ff;text-align:center;padding:25px 15px;margin-top:40px}
 footer strong{color:#ffd43b}
 footer p{font-size:13px;margin-top:5px}
@@ -49,6 +55,7 @@ footer p{font-size:13px;margin-top:5px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -67,6 +74,7 @@ footer p{font-size:13px;margin-top:5px}
 </header>
 
 <main>
+
   <h2 class="section-title">सभी कैटेगरी</h2>
   <div class="category-grid" id="categoryGrid">
     <button class="category active" data-category="All"><span class="emoji">🌐</span>सभी सेवाएँ</button>
@@ -83,6 +91,24 @@ footer p{font-size:13px;margin-top:5px}
     <button class="category" data-category="Farmer Services"><span class="emoji">🌾</span>Farmer Services</button>
     <button class="category" data-category="Cyber Safety"><span class="emoji">🔐</span>Cyber Safety</button>
   </div>
+
+  <h2 class="section-title">⭐ Popular Websites</h2>
+  <div class="results" id="popularResults"></div>
+
+  <h2 class="section-title">🆕 Recently Added</h2>
+  <div class="results" id="recentAddedResults"></div>
+
+  <div class="section-heading-row">
+    <h2 class="section-title">❤️ My Favorite Websites</h2>
+    <button class="clear-btn" onclick="clearFavorites()">Favorites हटाएँ</button>
+  </div>
+  <div class="results" id="favoriteResults"></div>
+
+  <div class="section-heading-row">
+    <h2 class="section-title">🕘 Recently Viewed</h2>
+    <button class="clear-btn" onclick="clearHistory()">History साफ करें</button>
+  </div>
+  <div class="results" id="historyResults"></div>
 
   <h2 class="section-title">उपयोगी वेबसाइट्स</h2>
   <div class="filter-row">
@@ -107,8 +133,10 @@ footer p{font-size:13px;margin-top:5px}
   <div class="results" id="results"></div>
 
   <div class="notice">
-    <strong>महत्वपूर्ण सूचना:</strong> AMAN DIGITAL INDIA एक स्वतंत्र जानकारी और उपयोगी लिंक डायरेक्टरी है। यह कोई सरकारी वेबसाइट नहीं है। आवेदन, भुगतान या व्यक्तिगत जानकारी देने से पहले संबंधित आधिकारिक वेबसाइट की जाँच करें।
+    <strong>महत्वपूर्ण सूचना:</strong>
+    AMAN DIGITAL INDIA एक स्वतंत्र जानकारी और उपयोगी लिंक डायरेक्टरी है। यह कोई सरकारी वेबसाइट नहीं है। आवेदन, भुगतान या व्यक्तिगत जानकारी देने से पहले संबंधित आधिकारिक वेबसाइट की जाँच करें।
   </div>
+
 </main>
 
 <footer>
@@ -169,6 +197,59 @@ const services = [
 
 let selectedCategory = "All";
 
+function readStorage(key){
+  try{
+    return JSON.parse(localStorage.getItem(key)) || [];
+  }catch(error){
+    return [];
+  }
+}
+
+function saveStorage(key,value){
+  try{
+    localStorage.setItem(key,JSON.stringify(value));
+  }catch(error){
+    console.log("Storage unavailable");
+  }
+}
+
+function getService(name){
+  return services.find(service => service.name === name);
+}
+
+function makeCard(service){
+  const favorites = readStorage("amanFavorites");
+  const isFavorite = favorites.includes(service.name);
+
+  return `
+    <div class="service-card">
+      ${service.logo ? `<img class="bank-logo" src="${service.logo}" alt="${service.name} Logo" onerror="this.style.display='none'">` : ""}
+      <button class="favorite-btn ${isFavorite ? "saved" : ""}"
+        onclick="toggleFavorite('${service.name.replace(/'/g,"\\'")}')"
+        aria-label="Favorite">
+        ${isFavorite ? "★" : "☆"}
+      </button>
+      <h3>${service.name}</h3>
+      <p>${service.description}</p>
+      <span class="tag">${service.category}</span>
+      <a class="visit-link" href="${service.url}" target="_blank"
+        rel="noopener noreferrer"
+        onclick="recordVisit('${service.name.replace(/'/g,"\\'")}')">
+        वेबसाइट खोलें ↗
+      </a>
+    </div>
+  `;
+}
+
+function showCards(elementId,list,message){
+  const element = document.getElementById(elementId);
+  if(!list.length){
+    element.innerHTML = `<div class="empty">${message}</div>`;
+    return;
+  }
+  element.innerHTML = list.map(makeCard).join("");
+}
+
 function renderServices(){
   const query = document.getElementById("searchInput").value.toLowerCase().trim();
   const filter = document.getElementById("categoryFilter").value;
@@ -180,22 +261,73 @@ function renderServices(){
     return matchesCategory && searchable.includes(query);
   });
 
-  const results = document.getElementById("results");
+  showCards("results",filtered,"कोई सेवा नहीं मिली। दूसरा शब्द खोजकर देखें।");
+}
 
-  if(filtered.length === 0){
-    results.innerHTML = '<div class="empty">कोई सेवा नहीं मिली। दूसरा शब्द खोजकर देखें।</div>';
-    return;
+function renderExtraSections(){
+  const popularNames = [
+    "UMANG",
+    "DigiLocker",
+    "Aadhaar UIDAI",
+    "State Bank of India (SBI)",
+    "Indian Overseas Bank (IOB)",
+    "IRCTC",
+    "Amazon India",
+    "National Career Service"
+  ];
+
+  const popular = popularNames.map(getService).filter(Boolean);
+  showCards("popularResults",popular,"अभी कोई Popular Website उपलब्ध नहीं है।");
+
+  // सेवाओं की सूची के अंतिम 6 लिंक Recently Added में दिखेंगे।
+  const recentAdded = services.slice(-6).reverse();
+  showCards("recentAddedResults",recentAdded,"अभी कोई नई वेबसाइट नहीं है।");
+
+  const favorites = readStorage("amanFavorites")
+    .map(getService).filter(Boolean);
+  showCards("favoriteResults",favorites,"अभी आपने कोई वेबसाइट Favorite नहीं की है।");
+
+  const history = readStorage("amanHistory")
+    .map(getService).filter(Boolean);
+  showCards("historyResults",history,"आपने अभी तक कोई वेबसाइट नहीं खोली है।");
+}
+
+function toggleFavorite(name){
+  let favorites = readStorage("amanFavorites");
+
+  if(favorites.includes(name)){
+    favorites = favorites.filter(item => item !== name);
+  }else{
+    favorites.unshift(name);
   }
 
-  results.innerHTML = filtered.map(service => `
-    <div class="service-card">
-      ${service.logo ? `<img class="bank-logo" src="${service.logo}" alt="${service.name} Logo" onerror="this.style.display='none'">` : ""}
-      <h3>${service.name}</h3>
-      <p>${service.description}</p>
-      <span class="tag">${service.category}</span>
-      <a href="${service.url}" target="_blank" rel="noopener noreferrer">वेबसाइट खोलें ↗</a>
-    </div>
-  `).join("");
+  saveStorage("amanFavorites",favorites);
+  renderExtraSections();
+  renderServices();
+}
+
+function recordVisit(name){
+  let history = readStorage("amanHistory");
+  history = history.filter(item => item !== name);
+  history.unshift(name);
+  history = history.slice(0,15);
+  saveStorage("amanHistory",history);
+  renderExtraSections();
+}
+
+function clearFavorites(){
+  if(confirm("क्या आप अपने सभी Favorite Links हटाना चाहते हैं?")){
+    saveStorage("amanFavorites",[]);
+    renderExtraSections();
+    renderServices();
+  }
+}
+
+function clearHistory(){
+  if(confirm("क्या आप अपनी पूरी History साफ करना चाहते हैं?")){
+    saveStorage("amanHistory",[]);
+    renderExtraSections();
+  }
 }
 
 function searchServices(){
@@ -216,7 +348,7 @@ function resetFilters(){
 }
 
 document.querySelectorAll("#categoryGrid .category").forEach(button => {
-  button.addEventListener("click", () => {
+  button.addEventListener("click",() => {
     selectedCategory = button.dataset.category;
     document.getElementById("categoryFilter").value = selectedCategory;
     document.querySelectorAll("#categoryGrid .category").forEach(btn => btn.classList.remove("active"));
@@ -225,16 +357,19 @@ document.querySelectorAll("#categoryGrid .category").forEach(button => {
   });
 });
 
-document.getElementById("categoryFilter").addEventListener("change", event => {
+document.getElementById("categoryFilter").addEventListener("change",event => {
   selectedCategory = event.target.value;
   document.querySelectorAll("#categoryGrid .category").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.category === selectedCategory);
+    btn.classList.toggle("active",btn.dataset.category === selectedCategory);
   });
   renderServices();
 });
 
-document.getElementById("searchInput").addEventListener("input", renderServices);
+document.getElementById("searchInput").addEventListener("input",renderServices);
+
 renderServices();
+renderExtraSections();
 </script>
+
 </body>
 </html>
